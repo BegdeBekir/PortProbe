@@ -1,6 +1,6 @@
 # PortProbe
 
-[![CI](https://github.com/BegdeBekir/PortProbe/actions/workflows/ci.yml/badge.svg)](https://github.com/BegdeBekir/PortProbe/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.9%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+[![CI](https://github.com/BegdeBekir/PortProbe/actions/workflows/ci.yml/badge.svg)](https://github.com/BegdeBekir/PortProbe/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 **Fast TCP connect scanner with service and version identification, plus safe UDP service probes.**
 
@@ -27,7 +27,7 @@ and TLS. The result keeps the raw banner as evidence.
 
 ## Install
 
-Python 3.9 or newer.
+Python 3.10 or newer.
 
 ```bash
 pip install git+https://github.com/BegdeBekir/PortProbe
@@ -114,6 +114,7 @@ One tool per step of an internal network penetration test. Each one does one job
 | 1 | [HostSweep](https://github.com/BegdeBekir/HostSweep) | Live hosts, NetBIOS names, domain controllers, MAC vendors |
 | 2 | **PortProbe** | Open TCP/UDP ports with service, product and version |
 | 4 | [LegacyWindows](https://github.com/BegdeBekir/LegacyWindows) | End-of-life Windows (2000 … 2012 R2, old 10/11), SMBv1, MS17-010 |
+| 5 | [VersionHunter](https://github.com/BegdeBekir/VersionHunter) | End-of-life software and versions with known critical CVEs |
 
 ## License
 
