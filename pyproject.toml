@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portprobe"
+version = "1.0.0"
+description = "Fast TCP connect scanner with service and version identification, plus safe UDP service probes."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "port-scanner", "service-detection", "banner-grabbing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/PortProbe"
+Issues = "https://github.com/BegdeBekir/PortProbe/issues"
+
+[project.scripts]
+portprobe = "portprobe.cli:main"
+
+[tool.setuptools]
+packages = ["portprobe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
