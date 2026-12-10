@@ -4,6 +4,10 @@
 
 **Fast TCP connect scanner with service and version identification, plus safe UDP service probes.**
 
+![PortProbe — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 PortProbe finds open ports and tells you what is listening: product and version from banners and protocol handshakes,
 not just the port number. It speaks the first packet of SSH, FTP, SMTP, POP3, IMAP, HTTP(S), TLS, SMB, RDP, LDAP, MSSQL,
 MySQL, PostgreSQL, Redis, MongoDB, Memcached, VNC, telnet, rsync and more. UDP mode sends one valid request per service
