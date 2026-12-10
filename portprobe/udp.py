@@ -84,12 +84,18 @@ ENTERPRISES = {8072: "net-snmp", 9: "Cisco", 311: "Microsoft", 11: "HP", 2636: "
 
 
 def _ipmi() -> bytes:
-    # RMCP / ASF presence ping
-    return bytes.fromhex("0600ff06000011be80000000")
+    # IPMI "Get Channel Authentication Capabilities" over RMCP (what nmap's ipmi-version sends): every BMC must answer it,
+    # while many ignore the ASF presence ping.
+    hdr = bytes([0x20, 0x06 << 2])
+    body = bytes([0x81, 0x00, 0x38, 0x8E, 0x04])
+    msg = hdr + bytes([(-sum(hdr)) & 0xFF]) + body + bytes([(-sum(body)) & 0xFF])
+    return bytes.fromhex("0600ff07") + b"\x00" + b"\x00" * 8 + bytes([len(msg)]) + msg      # RMCP, auth none, seq / session 0
 
 
 def _parse_ipmi(data: bytes) -> Optional[dict]:
-    if len(data) >= 4 and data[0] == 0x06 and data[3] == 0x06:
+    if len(data) >= 4 and data[0] == 0x06 and data[3] == 0x07:                       # IPMI reply
+        return {"service": "ipmi", "product": "IPMI / BMC", "version": "", "banner": ""}
+    if len(data) >= 4 and data[0] == 0x06 and data[3] == 0x06:                       # ASF presence pong
         return {"service": "ipmi", "product": "IPMI / BMC (RMCP)", "version": "", "banner": ""}
     return None
 

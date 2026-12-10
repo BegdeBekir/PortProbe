@@ -59,3 +59,32 @@ def test_identify_against_local_ssh_banner():
         return res
     r = asyncio.run(go())
     assert r["service"] == "ssh" and r["product"] == "OpenSSH" and r["version"].startswith("8.9")
+
+
+def test_from_hostsweep_scans_the_port_list_not_its_hint_ports(tmp_path):
+    """HostSweep's open_ports are discovery hints: --from must scan the -p / default list on those hosts."""
+    import json
+    import socket
+    srv = socket.socket()
+    srv.bind(("127.0.0.1", 0))
+    srv.listen(5)
+    port = srv.getsockname()[1]
+    hs = tmp_path / "hosts.json"
+    hs.write_text(json.dumps({"tool": "hostsweep", "results": [{"host": "127.0.0.1", "alive": True, "open_ports": [9]}]}))
+    out = tmp_path / "scan.json"
+    try:
+        assert cli.main(["--from", str(hs), "-p", str(port), "--no-service", "-q", "-o", str(out), "--format", "json"]) == 0
+    finally:
+        srv.close()
+    rows = json.loads(out.read_text())["results"]
+    assert [(r["host"], r["port"]) for r in rows] == [("127.0.0.1", port)]
+
+
+def test_ipmi_probe_is_channel_auth_capabilities():
+    """The UDP 623 probe must be the IPMI request every BMC answers, and both reply types must parse."""
+    from portprobe import udp as u
+    pkt = u._ipmi()
+    assert pkt[:4] == b"\x06\x00\xff\x07" and pkt[4] == 0 and pkt[-4] == 0x38      # RMCP IPMI class, cmd 0x38
+    assert u._parse_ipmi(b"\x06\x00\xff\x07" + bytes(30))["service"] == "ipmi"
+    assert u._parse_ipmi(b"\x06\x00\xff\x06" + bytes(12))["service"] == "ipmi"
+    assert u._parse_ipmi(b"junk") is None

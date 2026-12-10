@@ -62,6 +62,11 @@ async def run(args) -> int:
     else:
         ports = svc.TOP_PORTS
     base = core.build_targets(args)
+    # Hosts read with --from are scanned on the port list (default or -p): the ports another tool saw open (HostSweep's
+    # discovery ports) are only a hint, never the scope of a port scan.
+    from_hosts = {t.host for f in (args.from_results or []) for t in core.targets_from_results(f)}
+    if from_hosts:
+        base = list(dict.fromkeys(core.Target(t.host) if t.host in from_hosts else t for t in base))
     targets = core.with_ports(base, ports)
     hosts = {t.host for t in targets}
     report = core.Report("portprobe", __version__, targets=len(hosts))
